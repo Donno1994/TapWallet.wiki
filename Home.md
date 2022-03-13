@@ -1,4 +1,5 @@
 # Welcome to TapWallet!
+You can find "How to" guides on the right of this page
 
 ## What is this project about
 Tapwallet is a taproot dedicated wallet which support scriptpath. I started this project because I was searching for wallets that support scriptpath, but only found keypath wallets. If you know a wallet with scriptpath features, please let me know.
