@@ -4,8 +4,6 @@ This project is in the alpha stage. It is still under development and should onl
 I found a critical bug (https://github.com/Donno1994/TapWallet/issues/10) which makes the wallet unsafe.
 
 # Current features of the wallet
-## The main feature which makes this wallet different from other wallets, is the scriptpath spend. You can include backup scripts into your address.
-## Apart from that, other wallets offer more and better features and are safer to use.
 *  Create private - public key pairs:
 > It is possible to create key pairs by entering a private key or an entropy. If the public key has an odd y-coordinate, the key pair will be negated to conform to the BIP340. You can enter public keys of other people.
 *  Create MultiSig keys:
