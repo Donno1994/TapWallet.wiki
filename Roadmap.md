@@ -1,7 +1,6 @@
 Welcome to TapWallet!
 
 This project is in the alpha stage. It is still under development and should only be used on testnet.
-I found a critical bug (https://github.com/Donno1994/TapWallet/issues/10) which makes the wallet unsafe.
 
 # Current features of the wallet
 *  Create private - public key pairs:
@@ -18,15 +17,14 @@ If you do multisig and don't have all keys yourself, you need 3 rounds of commun
 *  Spend via keypath or scriptpath:
 >  The keypath is the normal way to spend the bitcoin (and the only one that most other taproot wallets support). Your transaction will look like any other taproot transaction with all scripts hidden from the blockchain.
 However, **you can choose to spend by fulfilling any of your scripts** (as kind of a backup). The transaction will be a bit bigger and you unveil, that you are spending with a script. Apart from the used script, all other scripts will not be unveiled. The scriptpath is what makes this wallet different from other wallets.
+*  BIP39 and BIP32 (Mnemonic seeds)
+>  You are able to enter a seed or xpub instead of a single private or public key. You can import as many as you want and combine them in any way (Create your own seed for keypath spend. Import your son's xpub and put a 4 year timelock on a script if you pass away).
+*  Use several addresses (related to BIP32)
+>  Your wallet will create many taproot addresses for you by using different keys of your xpubs. (This partly fixes address-reuse that is currently happening.)
 
 # Features I'm working on now
-*  Fix bug - Wallet is unsafe with current code (https://github.com/Donno1994/TapWallet/issues/10)
-*  BIP39 and BIP32 (Mnemonic seeds)
->  You will be able to enter a seed or xpub instead of a single private or public key. You could import as many as you want and combine them in any way (Create your own seed for keypath spend. Import your son's xpub and put a 4 year timelock on a script if you pass away).
-*  Use several addresses (related to BIP32)
->  Your wallet will create many taproot addresses for you by using different keys of your xpubs. (This will fix address-reuse that is currently happening.)
 *  Spend to many addresses:
->  Currently it is only possible to send to one address and to send change to yourself (address reuse)
+>  Currently it is only possible to send to one address and to send change to your first BIP32 taproot address (address reuse)
 *  Save the wallet and protect by password:
 >  Saving the wallet is not yet possible. You have to start from scratch every time you open the wallet. Write down your private keys and how your scripts look like before closing the wallet. If you don't reconstruct the wallet with the same keys, scripts and hashes, your money is lost. Must be fixed before mainnet usage can be recommended.
 
