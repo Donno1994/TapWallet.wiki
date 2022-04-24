@@ -4,18 +4,21 @@
 3. Open your command terminal (cmd), go to the folder of this project and open TapWallet.py with “python tapwallet.py”
 
 # Wallet
-The wallet is divided into 4 sections.
-*  The key creation container in the top left on tab "Create Address"
+The wallet is divided into several sections.
+* There are three tabs at the top
+* "Key creation tab" - Here you can create your keys that you will need to generate your taproot addresses
+* "See addresses tab" - Here you can see a list of your generated addresses (after you have created your taproot addresses)
+* "Create Transaction tab" - Here you will create your transaction
+
 * The address container field on the bottom
 * The console on the top right
-* The transcation page on tab "Create Transaction"
 
 ## Create taproot address
-the followinf steps will guide you through "creating a taproot address"
+the following steps will guide you through "creating a taproot address"
 
 ### Create one or more keys
 In the key creation container you can create key pairs and attach a label to the keys:
-Taproot requires your public key to have an even y-coordinate (BIP340). If it doesn't all key pairs will be negated.
+Taproot requires your public key to have an even y-coordinate (BIP340). If it doesn't have one, the key pair will be negated.
 
 * Create a random key pair
 * Create a key pair from entropy. Your input will be hashed and used as a private key. This is nice to recreate keys quickly for testing purposes, but is dangerous and not recommended for mainnet.
@@ -86,14 +89,13 @@ If you have access to the main key or are part of the multisig that makes the ma
 * Traditional multisig published all signatures to the blockchain (m of n is possible). Non interactive setup. Everyone just needs to provide a signaure
 * This is also possible with taproot (OP_CHECKSIGADD), but not implemented in this wallet.
 * This wallet takes the different signatures and merges them together into one. That's why it looks like a single sig transaction.
-However, this means it can also do a m of m transaction and it is more interactive to prevent some known attacks. 3 rounds of communications are required. It is possible to reduce that to 2 rounds, but that's not implemented.
+However, this means it can only do a m of m transaction and it is more interactive to prevent some known attacks. 3 rounds of communications are required. It is possible to reduce that to 2 rounds (MuSig2), but that's not implemented.
 
 ### Creating the multisig transaction
 When you clicked "create transaction", when not selecting all keys that are necessary, a multisig window opens.
 Your wallet now creates a nonce private - public key pair and a corresponding hash. The nonces are needed for the signature and everyone needs to create an own random nonce.
-**Attention: In the current implementation of the wallet, this is unsafe if you select multiple UTXOs. The wallet will just create one nonce and use them for all inputs. With that, it is possible to steal your private key. Don't use on mainnet.**
 
-You will see all keys, that are part of the multisig. Your own keys have a 32 Byte hash inside the field.
+You will see all keys, that are part of the multisig. Your own keys have a 32*<selected_UTXO_number> Byte hash inside the field.
 * (Communication round 1) Copy the hash inside the entry field and send them to your parnters.
 * Everyone enters the hash that he received into the field of the corresponding parnter.
 * (Communication round 2) On the next page your see the nonce public key. Send it to your partners.
