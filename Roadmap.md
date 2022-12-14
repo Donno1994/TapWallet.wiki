@@ -4,11 +4,11 @@ This project is in the alpha stage. It is still under development and should onl
 
 # Current features of the wallet
 *  Create private - public key pairs:
-> It is possible to create key pairs by entering a private key or an entropy. If the public key has an odd y-coordinate, the key pair will be negated to conform to the BIP340. You can enter public keys of other people.
+> It is possible to create key pairs by entering a private key or an entropy. If the public key has an odd y-coordinate, the key pair will be negated to conform to BIP340. You can enter public keys of other people.
 *  Create MultiSig keys:
 > You can combine several public keys into one aggregate multisig key. The public keys are tweaked before, to prevent the key-cancellation-attack. To sign with this multisig key, a valid signature of all participants is needed.
 *  Create a script from each key:
-> For the scriptpath spend, you can create a script of each public key. At the moment you can create simple signature-only scripts or timelock scripts.
+> For the scriptpath spend, you can create a script of each public key. At the moment you can create simple signature-only scripts, timelock scripts or hashlock scripts.
 *  Create a taproot address from one keypath key and the scripts:
 > You can choose freely which scripts you want to hash in which order until one merkle hash is shown. You can now select that merkle hash and one key of your choice (the key you probably most often use) to create a taproot address with the corresponding keypath and scriptpath.
 *  Spend via singlesig or multisig:
@@ -21,16 +21,12 @@ However, **you can choose to spend by fulfilling any of your scripts** (as kind 
 >  You are able to enter a seed or xpub instead of a single private or public key. You can import as many as you want and combine them in any way (Create your own seed for keypath spend. Import your son's xpub and put a 4 year timelock on a script if you pass away).
 *  Use several addresses (related to BIP32)
 >  Your wallet will create many taproot addresses for you by using different keys of your xpubs. (This partly fixes address-reuse that is currently happening.)
+*  Spend to many addresses:
+> You can send to as many addresses as you want.
 
 # Features I'm working on now
-*  Spend to many addresses:
->  Currently it is only possible to send to one address and to send change to your first BIP32 taproot address (address reuse)
-*  Save the wallet and protect by password:
->  Saving the wallet is not yet possible. You have to start from scratch every time you open the wallet. Write down your private keys and how your scripts look like before closing the wallet. If you don't reconstruct the wallet with the same keys, scripts and hashes, your money is lost. Must be fixed before mainnet usage can be recommended.
+* Make the whole wallet more user friendly.
+* Show details of past transactions.
 
 # Features I will add in the future (see my feature requests under the "Issues" tab)
-*  Hashlocks
-*  Export unsigned bitcoin transaction:
-*  Integrate MuSig2
->  If anyone knows a tutorial on how to implement MuSig2, please
-let me know on github (https://github.com/Donno1994/TapWallet/issues/8), twitter (twitter.com/@BR_Robin) or reddit (u/Donno_)
+* Look in the "issues" folder under https://github.com/Donno1994/TapWallet/issues
